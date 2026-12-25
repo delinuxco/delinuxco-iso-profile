@@ -21,7 +21,6 @@
 ##	|                                                                       |
 ##	+-----------------------------------------------------------------------+
 
-
 ##
 ##	DESCRIPTION:
 ##	This script updates your "PS1" environment variable to display colors.
@@ -65,9 +64,6 @@
 ##	  a hook to regenerate your working directory "NEW_PWD" when you change it.
 ## 
 
-
-
-
 ################################################################################
 ##  FUNCTIONS                                                                 ##
 ################################################################################
@@ -108,9 +104,6 @@ bash_prompt_command() {
 	fi
 }
 
-
-
-
 ##
 ##	GENERATE A FORMAT SEQUENCE
 ##
@@ -118,7 +111,6 @@ format_font()
 {
 	## FIRST ARGUMENT TO RETURN FORMAT STRING
 	local output=$1
-
 
 	case $# in
 	2)
@@ -135,8 +127,6 @@ format_font()
 		;;
 	esac
 }
-
-
 
 ##
 ## COLORIZE BASH PROMT
@@ -328,7 +318,6 @@ bash_prompt() {
 	local PROMT_PWD=$"$TEXT_FORMAT_3 \${NEW_PWD} "
 	local PROMT_INPUT=$"$PROMT_FORMAT "
 
-
 	############################################################################
 	## SEPARATOR FORMATING                                                    ##
 	## Generate the separators between sections                               ##
@@ -361,8 +350,6 @@ bash_prompt() {
 	local SEPARATOR_2=$SEPARATOR_FORMAT_2$TRIANGLE
 	local SEPARATOR_3=$SEPARATOR_FORMAT_3$TRIANGLE
 
-
-
 	############################################################################
 	## WINDOW TITLE                                                           ##
 	## Prevent messed up terminal-window titles                               ##
@@ -376,8 +363,6 @@ bash_prompt() {
 		;;
 	esac
 
-
-
 	############################################################################
 	## BASH PROMT                                                             ##
 	## Generate promt and remove format from the rest                         ##
@@ -390,9 +375,6 @@ bash_prompt() {
 	none="$(tput sgr0)"
 	trap 'echo -ne "${none}"' DEBUG
 }
-
-
-
 
 ################################################################################
 ##  MAIN                                                                      ##
@@ -410,11 +392,12 @@ PROMPT_COMMAND=bash_prompt_command
 bash_prompt
 unset bash_prompt
 
-#export PATH="~/.local/bin/acs:$PATH"
+export PATH="~/.local/bin/acs:$PATH"
 
 # Replace 'id_rsa' with the name of your private key file if it's different
 #eval $(keychain --eval --agents ssh id_rsa)
 
-
 ### EOF ###
+
+
 

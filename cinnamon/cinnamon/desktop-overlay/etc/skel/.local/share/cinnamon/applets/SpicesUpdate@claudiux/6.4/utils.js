@@ -1,5 +1,7 @@
 //!/usr/bin/cjs
-const versionCompare = (left, right) => {
+var Extension = imports.ui.extension;
+
+var versionCompare = (left, right) => {
   if (typeof left + typeof right != "stringstring")
     return false;
 
@@ -22,6 +24,7 @@ const versionCompare = (left, right) => {
   return 0;
 };
 
+if (!Extension.getCurrentExtension)
 module.exports = {
   versionCompare
 };

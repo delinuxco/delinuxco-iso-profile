@@ -17,9 +17,9 @@ filegloblist: *
 spell_check_default: 1
 htmlbar_transient: 1
 display_right_margin: 0
-autocomplete: 1
 image_thumbnailsizing_val2: 100
 e2c.convert_iso: 0
+autocomplete: 1
 left_panel_width: 250
 snr_escape_chars: 0
 autoindent: 1
@@ -30,17 +30,19 @@ c2e.convert_special: 0
 snr_replacetype: 0
 htmlbar_notebooktab: 0
 bookmarks_filename_mode: 0
-adv_open_recursive: 0
+test_2_2_16_translation_status: 1
 ssearch_regex: 0
 ssearch_unescape: 0
+bookmarks_follow_cursor: 1
 show_mbhl: 1
 view_blockstack: 1
 leftpanel_active_tab: 0
 last_filefilter: 
 c2e.IE_apos_workaround: 0
 recent_files: file:///home/delinuxco/DLC_Builds/repo/index.html
+recent_files: file:///home/delinuxco/Scripts/dlint_gui.sh
 default_mime_type: text/plain
-two_pane_filebrowser_height: 196
+two_pane_filebrowser_height: 174
 adv_open_matchname: 0
 htmlbar_thumbnailwidth: 300
 editor_tab_width: 3
@@ -103,29 +105,30 @@ encodings: Armenian:ARMSCII-8:0:
 encodings: Arabic:WINDOWS-1256:0:
 encodings: Arabic:ISO-8859-6:0:
 encodings: Arabic:IBM864:0:
-outputb_scroll_mode: 0
+sync_delete_deprecated: 0
 spell_insert_entities: 0
 print_headers: 1
-sync_delete_deprecated: 0
 fb_viewmode: 0
+snr_bookmarkpermanent: 0
 image_thumbnailsizing_type: 0
 print_linenumbers: 1
 recent_dirs: file:///home/delinuxco
 view_blocks: 1
 editor_indent_wspaces: 0
-c2e.convert_xml: 1
 view_statusbar: 1
 wrap_text_default: 0
-snippets_show_as_menu: 1
-bookmarks_default_store: 1
+c2e.convert_iso: 0
+bookmarks_show_mode: 0
 view_main_toolbar: 1
 snr_ignorebackupfiles: 1
 snr_dotmatchall: 0
 filter_on_selection_mode: 0
+bookmarks_default_store: 1
 fb_show_hidden_f: 0
 image_thumnailformatstring: <a href="%r"><img src="%t" width="%x" height="%y" border="0"></a>
+ignore_2_2_16_translation_message: 0
 sync_include_backup: 0
-bookmarks_show_mode: 0
+c2e.convert_xml: 1
 show_visible_spacing: 0
 snr_recursion_level: 5
 c2e.convert_symbol: 0
@@ -139,6 +142,7 @@ ssearch_casesens: 0
 fb_focus_follow: 1
 image_thumbnail_refresh_quality: 1
 bookmarks_follow_document: 1
+e2c.convert_symbol: 0
 bmarksearchmode: 0
 enable_syntax_scan: 1
 e2c.convert_num: 0
@@ -153,10 +157,11 @@ filefilters: C programming:1:image/jpeg\:text/x-install\:text/x-readme\:text/x-c
 filefilters: Web files:1:text/html\:text/css\:image/png\:image/jpeg::
 filefilters: Images:1:image/png\:image/jpeg\:image/gif\:image/tiff::
 filefilters: Hide objectfiles:0::*.o:
-e2c.convert_symbol: 0
+adv_open_recursive: 0
 view_cline: 1
-c2e.convert_iso: 0
+outputb_scroll_mode: 0
 spell_lang: en
+snippets_show_as_menu: 1
 show_indenting: 0
-opendir: file:///home/delinuxco/DLC_Builds/repo
+opendir: file:///home/delinuxco/Scripts
 snr_type: 0

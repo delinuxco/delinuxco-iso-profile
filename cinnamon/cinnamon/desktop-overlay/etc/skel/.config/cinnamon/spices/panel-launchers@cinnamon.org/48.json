@@ -7,7 +7,7 @@
         "type": "generic",
         "default": [
             "firefox.desktop",
-            "org.gnome.Terminal.desktop",
+            "org.x.velocitty.desktop",
             "nemo.desktop"
         ],
         "value": []
@@ -18,5 +18,5 @@
         "description": "Allow dragging of launchers",
         "value": true
     },
-    "__md5__": "366f8e129abf9622014c95f26ce5aa0f"
+    "__md5__": "7d635ea17c0ca3cb2abcccd48e22511f"
 }

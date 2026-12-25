@@ -23,7 +23,7 @@ manjaro-pipewire
 
 ## Fonts
 
-adwaita-icon-theme                # required by gtk3 & gtk4
+#adwaita-icon-theme                # required by gtk3 & gtk4
 gnu-free-fonts                     # required by vivaldi
 noto-fonts-cjk
 >extra terminus-font
@@ -50,7 +50,6 @@ pamac-gtk
 ## Cinnamon
 
 cinnamon                           # required by manjaro-cinnamon settings & several other packages
-#cinnamon-panel-chooser
 cinnamon-sounds                    # optional for manjaro-cinnamon-settings
 cinnamon-translations              # optional for various cinnamon packages
 >extra cinnamon-wallpapers         # optional for artwork-cinnamon-minimal
@@ -59,17 +58,16 @@ cinnamon-translations              # optional for various cinnamon packages
 ## Nemo extensions
 
 #nemo-audio-tab
-#>extra nemo-bulk-rename
-#nemo-compare                      # AUR
+#nemo-compare
 #nemo-dropbox                      # AUR
 #nemo-emblems
-#nemo-media-columns                # pypdf2 in AUR but mostly unmaintained
->extra nemo-fileroller
+#nemo-fileroller
 #nemo-image-converter
+#nemo-media-columns
 #nemo-pastebin
 # >extra nemo-preview              # AUR
->extra nemo-python
-#nemo-repairer                     # AUR
+nemo-python                       # required by other extensions
+#nemo-repairer
 #nemo-seahorse
 >extra nemo-share
 #nemo-terminal
@@ -78,12 +76,21 @@ cinnamon-translations              # optional for various cinnamon packages
 ## X-Apps group
 
 >extra bulky
+clockenstein
 fingwit
-gnome-online-accounts-gtk
+gnome-online-accounts-gtk          # optional for cinnamon
+#hypnotix
 >extra pix
 #sticky
+superlight
 #thingy
+#warpinator
+>extra webapp-manager
+unfold
+velocitty
 xed
+>extra xepub
+>extra xapp-aiff-thumbnailer
 >extra xapp-appimage-thumbnailer
 >extra xapp-epub-thumbnailer
 >extra xapp-gimp-thumbnailer
@@ -93,6 +100,7 @@ xed
 >extra xapp-raw-thumbnailer
 >extra xapp-vorbiscomment-thumbnailer
 >extra xreader
+xviewer
 >extra xviewer-plugins
 
 
@@ -100,8 +108,8 @@ xed
 
 >extra baobab
 >extra gnome-disk-utility
-gnome-keyring
->extra gnome-system-monitor
+gnome-keyring                      # optional for cinnamon
+#>extra gnome-system-monitor       # replaced with superlight
 gvfs-afc
 gvfs-goa
 gvfs-gphoto2
@@ -114,7 +122,7 @@ yelp
 ## GNOME Extra
 
 >extra dconf-editor                # developer tools
-gnome-terminal
+#gnome-terminal                     ## TODO: Replace with velocitty
 
 
 ## Themes
@@ -137,30 +145,30 @@ qt6ct                              # required by manjaro-cinnamon settings
 ## Applications
 
 >extra apparmor
->extra blueman
+>extra blueman                     # optional for cinnamon
 >extra celluloid
 >extra deluge
->extra ffmpegthumbnailer
-file-roller
+>extra ffmpegthumbnailer           # optional for nemo
+#file-roller                       # replaced with unfold
 #>basic firefox                     # vivaldi included in full edition
 flatpak
 >extra galculator
 >extra gcolor3
-#>extra gimp
->extra gnome-screenshot
+#>extra gnome-screenshot
 >extra gparted
 >extra gprename                    # required by nemo-bulk-rename
 >extra gufw
 htop
-icon-naming-utils
 inxi
 >extra libgsf                      # optional for nemo
 lightdm
 lightdm-settings
 lightdm-slick-greeter              # required by lightdm-settings
+#>extra lollypop
 manjaro-application-utility        # optional for manjaro-hello
 manjaro-hello
-manjaro-settings-manager-notifier  # optional for manjaro-settings-manager
+manjaro-settings-manager-qt6
+manjaro-settings-manager-notifier-qt6
 mintstick
 >extra mousetweaks                 # optional for onboard
 #>extra mugshot                    # obsolete
@@ -171,26 +179,25 @@ pavucontrol
 >extra poppler-data                # required by gimp
 >extra powertop
 #>extra pragha
-screenfetch
 >extra thunderbird
 >extra timeshift
-touchegg                           # optional for cinnamon
+screenfetch
+touchegg                           # optional for cinnamon, only works with X11 session
 tree
 >extra udiskie
 vi
 #>extra vivaldi                     # firefox included in minimal edition
 #>extra vivaldi-ffmpeg-codecs       # optional for vivaldi
->extra webapp-manager
-xdg-utils
-zensu                              # Why?
+
 
 ## Optional dependencies for file-roller
->extra 7zip
->extra squashfs-tools
->extra unace
->extra unrar
->extra unzip
->extra zip
+#>extra 7zip
+#>extra squashfs-tools
+#>extra unace
+#>extra unrar
+#>extra unzip
+#>extra zip
+#7zip-rar
 
 
 ## Optional dependencies for inxi
@@ -251,7 +258,6 @@ xlibre-video-ati
 xlibre-meta
 xlibre-keyring
 
-
 ##DeLinuxCo
 >extra gucharmap
 >extra jre8-openjdk
@@ -275,6 +281,7 @@ calf
 ungoogled-chromium-appimage
 chromium-widevine
 cin-appimage
+clockenstein
 colord-sane
 cups-browsed
 dconf-editor
@@ -330,8 +337,6 @@ kdialog
 keychain
 kvantum
 keepassxc-appimage
-#lib32-flex
-#lib32-mesa-demos
 libxcrypt-compat
 libgsf
 libinsane
@@ -344,12 +349,13 @@ libva-intel-driver
 libvdpau-va-gl
 libxvmc
 live-media
+linux-firmware-amdgpu
 localsend-appimage
 lsd
 #lsp-plugins
 lsp-plugins-lv2
 marker
-mate-terminal
+#mate-terminal
 mda.lv2
 mediainfo
 mediainfo-gui
@@ -382,7 +388,6 @@ powerline-fonts
 python-mediainfodll
 python-secretstorage
 qt6ct
-#qtqr
 qrca
 qtractor
 qt5-multimedia
@@ -418,7 +423,6 @@ vulkan-gfxstream
 wireplumber
 winegui
 xdg-desktop-portal-gtk
+xepub
 yq
 zen-browser-appimage
-
-

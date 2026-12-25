@@ -57,7 +57,7 @@ cleanup_and_exit() {
     else
         # 4. Close the terminal window if not rebooting
         log_msg "👋 Closing terminal..."
-        pkill mate-terminal || true
+        pkill velocitty || true
     fi
 
     exit "$exit_code"
@@ -198,11 +198,29 @@ trap 'rm -rf "$TEMP_DIR"' EXIT
 
 # 1. DeLinuxCo Key Integration
 KEY_FILE="$TEMP_DIR/delinuxco.gpg"
-if download_with_verification "/usr/share/delinuxco/delinuxco-keyring/trusted/delinuxco.gpg" "$KEY_FILE"; then
+LOCAL_KEY="/usr/share/pacman/keyrings/delinuxco.gpg"
+DOWNLOAD_URL="https://delinuxco.nyc3.cdn.digitaloceanspaces.com/x86_64/delinuxco.asc"
+KEY_FOUND=false
+
+if [ -f "$LOCAL_KEY" ]; then
+    log_msg "✅ Found DeLinuxCo key locally: $LOCAL_KEY"
+    cp "$LOCAL_KEY" "$KEY_FILE"
+    KEY_FOUND=true
+else
+    log_msg "ℹ️  Local DeLinuxCo key not found. Attempting to download..."
+    if download_with_verification "$DOWNLOAD_URL" "$KEY_FILE"; then
+        log_msg "✅ Successfully downloaded DeLinuxCo key."
+        KEY_FOUND=true
+    fi
+fi
+
+if [ "$KEY_FOUND" = true ]; then
     sudo pacman-key --add "$KEY_FILE" || echo "⚠️  Failed to add DeLinuxCo key."
     if sudo pacman-key --finger 9478dd4f27ea6a82 >/dev/null 2>&1; then
         sudo pacman-key --lsign-key 9478dd4f27ea6a82 || echo "⚠️  Could not sign DeLinuxCo key."
     fi
+else
+    echo "❌ Error: DeLinuxCo key could not be located or downloaded."
 fi
 
 # 2. XLibre Manjaro Key Integration 

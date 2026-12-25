@@ -23,7 +23,7 @@ manjaro-pipewire
 
 ## Fonts
 
-adwaita-icon-theme                # required by gtk3 & gtk4
+#adwaita-icon-theme                # required by gtk3 & gtk4
 gnu-free-fonts                     # required by vivaldi
 noto-fonts-cjk
 >extra terminus-font
@@ -50,7 +50,6 @@ pamac-gtk
 ## Cinnamon
 
 cinnamon                           # required by manjaro-cinnamon settings & several other packages
-#cinnamon-panel-chooser
 cinnamon-sounds                    # optional for manjaro-cinnamon-settings
 cinnamon-translations              # optional for various cinnamon packages
 >extra cinnamon-wallpapers         # optional for artwork-cinnamon-minimal
@@ -59,17 +58,16 @@ cinnamon-translations              # optional for various cinnamon packages
 ## Nemo extensions
 
 #nemo-audio-tab
-#>extra nemo-bulk-rename
-#nemo-compare                      # AUR
+#nemo-compare
 #nemo-dropbox                      # AUR
 #nemo-emblems
-#nemo-media-columns                # pypdf2 in AUR but mostly unmaintained
->extra nemo-fileroller
+#nemo-fileroller
 #nemo-image-converter
+#nemo-media-columns
 #nemo-pastebin
 # >extra nemo-preview              # AUR
->extra nemo-python
-#nemo-repairer                     # AUR
+nemo-python                       # required by other extensions
+#nemo-repairer
 #nemo-seahorse
 >extra nemo-share
 #nemo-terminal
@@ -78,12 +76,21 @@ cinnamon-translations              # optional for various cinnamon packages
 ## X-Apps group
 
 >extra bulky
+clockenstein
 fingwit
-gnome-online-accounts-gtk
+gnome-online-accounts-gtk          # optional for cinnamon
+#hypnotix
 >extra pix
 #sticky
+superlight
 #thingy
+#warpinator
+>extra webapp-manager
+unfold
+velocitty
 xed
+>extra xepub
+>extra xapp-aiff-thumbnailer
 >extra xapp-appimage-thumbnailer
 >extra xapp-epub-thumbnailer
 >extra xapp-gimp-thumbnailer
@@ -93,15 +100,16 @@ xed
 >extra xapp-raw-thumbnailer
 >extra xapp-vorbiscomment-thumbnailer
 >extra xreader
+xviewer
 >extra xviewer-plugins
 
 
 ## GNOME group
 
-#>extra baobab
+>extra baobab
 >extra gnome-disk-utility
-gnome-keyring
->extra gnome-system-monitor
+gnome-keyring                      # optional for cinnamon
+#>extra gnome-system-monitor       # replaced with superlight
 gvfs-afc
 gvfs-goa
 gvfs-gphoto2
@@ -114,7 +122,7 @@ yelp
 ## GNOME Extra
 
 >extra dconf-editor                # developer tools
-gnome-terminal
+#gnome-terminal                     ## TODO: Replace with velocitty
 
 
 ## Themes
@@ -137,63 +145,59 @@ qt6ct                              # required by manjaro-cinnamon settings
 ## Applications
 
 >extra apparmor
->extra blueman
+>extra blueman                     # optional for cinnamon
 >extra celluloid
 >extra deluge
->extra ffmpegthumbnailer
-file-roller
+>extra ffmpegthumbnailer           # optional for nemo
+#file-roller                       # replaced with unfold
 #>basic firefox                     # vivaldi included in full edition
 flatpak
 >extra galculator
 >extra gcolor3
-#>extra gimp
 >extra gnome-screenshot
 >extra gparted
 >extra gprename                    # required by nemo-bulk-rename
 >extra gufw
 htop
-icon-naming-utils
 inxi
->extra libgsf 
-lightdm                     # optional for nemo
+>extra libgsf                      # optional for nemo
+lightdm
 lightdm-settings
 lightdm-slick-greeter              # required by lightdm-settings
-#lightdm-gtk-greeter-settings
-#lightdm-gtk-greeter 
 #>extra lollypop
 manjaro-application-utility        # optional for manjaro-hello
 manjaro-hello
-manjaro-settings-manager-notifier  # optional for manjaro-settings-manager
+manjaro-settings-manager-qt6
+manjaro-settings-manager-notifier-qt6
 mintstick
 >extra mousetweaks                 # optional for onboard
 #>extra mugshot                    # obsolete
->multilib lib32-mesa-utils         # Why?
+#>multilib lib32-mesa-utils         # Why?
 >extra onboard
 #>extra clipit
 pavucontrol
 >extra poppler-data                # required by gimp
 >extra powertop
 #>extra pragha
-screenfetch
 >extra thunderbird
 >extra timeshift
-touchegg                           # optional for cinnamon
+screenfetch
+touchegg                           # optional for cinnamon, only works with X11 session
 tree
 >extra udiskie
 vi
 #>extra vivaldi                     # firefox included in minimal edition
 #>extra vivaldi-ffmpeg-codecs       # optional for vivaldi
->extra webapp-manager
-xdg-utils
-zensu                              # Why?
+
 
 ## Optional dependencies for file-roller
->extra 7zip
->extra squashfs-tools
->extra unace
->extra unrar
->extra unzip
->extra zip
+#>extra 7zip
+#>extra squashfs-tools
+#>extra unace
+#>extra unrar
+#>extra unzip
+#>extra zip
+#7zip-rar
 
 
 ## Optional dependencies for inxi
@@ -213,7 +217,7 @@ manjaro-browser-settings
 
 ## Xorg Input Drivers
 
-#>extra manjaro-input
+>extra manjaro-input
 
 
 ## Xorg Server
@@ -252,10 +256,7 @@ xlibre-video-vesa
 xlibre-video-voodoo
 xlibre-video-ati
 xlibre-meta
-
-
-
-
+xlibre-keyring
 
 ##DeLinuxCo
 >extra gucharmap
@@ -265,7 +266,7 @@ xlibre-meta
 >extra yay
 aspell
 aspell-en
-audacity
+audacity-appimage
 awesome-terminal-fonts
 ayatana-ido
 libayatana-indicator
@@ -277,9 +278,10 @@ bolt
 breeze
 breeze-icons
 calf
-chromium
+ungoogled-chromium-appimage
 chromium-widevine
 cin-appimage
+clockenstein
 colord-sane
 cups-browsed
 dconf-editor
@@ -314,6 +316,7 @@ gnome-screenshot
 gparted
 gpaste
 gprename
+gpu-screen-recorder-appimage
 grsync
 gvfs-dnssd
 gscan2pdf
@@ -327,13 +330,13 @@ inkscape-appimage
 ipp-usb
 inter-font
 iso-flag-png
+intel-media-driver
 joplin-appimage
 kdenlive-appimage
 kdialog
+keychain
 kvantum
-keepassxc
-lib32-flex
-lib32-mesa-demos
+keepassxc-appimage
 libxcrypt-compat
 libgsf
 libinsane
@@ -341,19 +344,24 @@ libnautilus-extension
 libnotify
 libreoffice-fresh-full-appimage
 libsecret
+libva-utils
+libva-intel-driver
+libvdpau-va-gl
+libxvmc
 live-media
+linux-firmware-amdgpu
 localsend-appimage
 lsd
 #lsp-plugins
 lsp-plugins-lv2
 marker
-mate-terminal
+#mate-terminal
 mda.lv2
 mediainfo
 mediainfo-gui
 libmediainfo
 mint-l-icons
-mission-center
+mission-center-appimage
 noise-suppression-for-voice
 noto-fonts-cjk
 obs-studio-appimage
@@ -380,7 +388,6 @@ powerline-fonts
 python-mediainfodll
 python-secretstorage
 qt6ct
-#qtqr
 qrca
 qtractor
 qt5-multimedia
@@ -389,6 +396,8 @@ realtime-privileges
 rhythmbox
 rust
 rustdesk-client-appimage
+samba
+manjaro-settings-samba
 sane-airscan
 sane-gt68xx-firmware
 shotwell
@@ -401,6 +410,7 @@ syncthing
 tesseract-data-eng
 thunderbird
 timeshift
+tmog-appimage
 ttf-bitstream-vera
 ttf-meslo-nerd
 ttf-ubuntu-font-family
@@ -413,6 +423,6 @@ vulkan-gfxstream
 wireplumber
 winegui
 xdg-desktop-portal-gtk
+xepub
 yq
 zen-browser-appimage
-
